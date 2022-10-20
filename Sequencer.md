@@ -14,3 +14,18 @@ mod core;
 mod handler;
 pub use handler::main;
 ```
+### handler.rs
+```
+use super::core::State;
+use crate::comm::scheduler_sequencer::*;
+use crate::util::conf::SequencerConf;
+use crate::util::tcp;
+use futures::prelude::*;
+use std::sync::Arc;
+use tokio::net::TcpStream;
+use tokio::sync::{oneshot, Mutex};
+use tokio_serde::formats::SymmetricalJson;
+use tokio_serde::SymmetricallyFramed;
+use tokio_util::codec::{FramedRead, FramedWrite, LengthDelimitedCodec};
+use tracing::{field, info, info_span, instrument, trace, warn, Instrument, Span};
+```
