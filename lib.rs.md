@@ -5,7 +5,7 @@
 -   ` mod dbproxy;`
 -   `mod scheduler;`
 -   ` mod sequencer;`
--   `| pub mod util;`
+-   ` pub mod util;`
  
 -   ` pub use dbproxy::main as dbproxy_main;`
 -   ` pub use scheduler::main as scheduler_main;`
