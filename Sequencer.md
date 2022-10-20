@@ -29,3 +29,16 @@ use tokio_serde::SymmetricallyFramed;
 use tokio_util::codec::{FramedRead, FramedWrite, LengthDelimitedCodec};
 use tracing::{field, info, info_span, instrument, trace, warn, Instrument, Span};
 ```
+
+Three flavors
+```
+/// Main entrance for Sequencer
+///
+/// Three flavors:
+/// 1. Unlimited, the server will keep running forever.
+/// 2. Limit the total maximum number of input connections,
+/// once reaching that limit, no new connections are accepted.
+/// 3. Admin port, can send `kill`, `exit` or `quit` in raw bytes
+/// to the admin port, which will then force to not accept any new
+/// connections.
+```
