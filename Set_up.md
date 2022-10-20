@@ -37,3 +37,18 @@ write = {mean = 30, stddev = 10}
 ```
 
 db proxy is using mockdb, it can be changed later to real posgres if needed, but currently we will keep run the mockdb version for simplicity 
+
+# Client input
+use client.py under /load_generator/client.py
+- change the max_time to a lower time span, current is 6000s which is 100min
+- following argument accordingly
+```
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--port", type=int, default=1077)
+    parser.add_argument("--c_id", type=int)
+    parser.add_argument("--mix", type=int, default=0)
+    parser.add_argument("--debug", type=int, default=0)
+    parser.add_argument("--mock_db", type=int, default=0)
+    parser.add_argument("--ip", type=str, default='128.100.13.240')
+    parser.add_argument("--path", type=str, default='/groups/qlhgrp/dv-in-rust/load_generator/')
+```
