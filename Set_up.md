@@ -52,3 +52,5 @@ use client.py under /load_generator/client.py
     parser.add_argument("--ip", type=str, default='128.100.13.240')
     parser.add_argument("--path", type=str, default='/groups/qlhgrp/dv-in-rust/load_generator/')
 ```
+
+it will generate output under /perf, unzip the files and check the perf stat
