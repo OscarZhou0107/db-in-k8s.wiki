@@ -86,11 +86,11 @@ process_connection(tcp_stream, state_cloned, stop_tx_cloned)
 
 Question: what is doing there?
 ```
-    // Delimit frames from bytes using a length header
-    let delimited_read = FramedRead::new(tcp_read, LengthDelimitedCodec::new());
-    let delimited_write = FramedWrite::new(tcp_write, LengthDelimitedCodec::new());
+// Delimit frames from bytes using a length header
+let delimited_read = FramedRead::new(tcp_read, LengthDelimitedCodec::new());
+let delimited_write = FramedWrite::new(tcp_write, LengthDelimitedCodec::new());
 
-    // Deserialize/Serialize frames using JSON codec
-    let serded_read = SymmetricallyFramed::new(delimited_read, SymmetricalJson::<Message>::default());
-    let serded_write = SymmetricallyFramed::new(delimited_write, SymmetricalJson::<Message>::default());
+// Deserialize/Serialize frames using JSON codec
+let serded_read = SymmetricallyFramed::new(delimited_read, SymmetricalJson::<Message>::default());
+let serded_write = SymmetricallyFramed::new(delimited_write, SymmetricalJson::<Message>::default());
 ```
