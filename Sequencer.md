@@ -68,7 +68,7 @@ It use the shared state:
     is_vn_record_blocked: bool,
 }` 
 
-Sequencer will spawn the start_tcplistener() as future, start_tcplistener() is a helper function to bind to a `TcpListener` and forward all incomming `TcpStream` to `connection_handler`.
+Sequencer will spawn the `start_tcplistener()` as future, `start_tcplistener()` is a helper function to bind to a `TcpListener` and forward all incomming `TcpStream` to `connection_handler`.
 
 ```
 /// Note:
