@@ -48,5 +48,50 @@ Database pod will be replicated but not through deployment. Since database pod r
 
 StatefulSet is super difficult -> DB is often hosted outside of the Kubernetes cluster. (avoid stateful applications)
 
+# Kubernetes Architecture:
+
+## Node process:
+
+Node 1(my-application pod, DB pod) -> each Node has multiple pods on it -> aka. worker nodes
+
+Three processes:
+1. Container Runtime (ex. docker)
+
+2. Kubelet (for scheduling the pods & containers underneath)
+-> has an interface with container runtime and the node itself  
+-> take the configuration run and starts the pod with a container inside, assigning resources
+
+3. Kube proxy (forwarding request from services to pods)
+-> communication also works in performance with low overhead (send request from application to the same node, avoiding network overhead to other machines)
+
+## Master processes:
+How to schedule pods? How to monitor? How to re-schedule/re-start the pod? How to join a new Node? -> (to control cluster state & worker nodes)
+
+Four processes: 
+1. API server
+-> user wants to deploy a new application in a Kubernetes cluster
+-> cluster gateway for the initial request for any updates into the cluster or even queries from the cluster
+-> cluster gatekeeper for authentication
+
+
+2. scheduler
+-> schedule new pod, start application pod on one of the worker nodes
+-> look at the request, see how many resources your application has, find the worker node and see the most available resource node 
+-> scheduler decides which Node new pod should be scheduled, tell the Kublet, Kubelet executes the request 
+
+3. Controller manager
+-> nodes death detection, crushing of pods, trying to recover the cluster state 
+-> then tell the scheduler to reschedule the pods
+
+4. etcd
+-> key-value store -> cluster brain
+-> a change in the cluster, it will get stored in the key-value store
+-> all information is stored here (except the actual application data, but everything else clusters state information)
+
+Kubernetes cluster is usually made up of multiple masters, each master node runs its master process, Api server with load balance and etcd distributes storage across all master nodes.
+
+
+
+
 
 
