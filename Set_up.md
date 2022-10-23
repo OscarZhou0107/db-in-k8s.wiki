@@ -41,7 +41,9 @@ db proxy is using mockdb, it can be changed later to real posgres if needed, but
 # Client input
 use client.py under /load_generator/client.py
 - change the max_time to a lower time span, current is 6000s which is 100min
-- following argument accordingly
+- following argument accordingly or use following command with changing the path to your own's
+`python client.py --port 2077 --c_id 0 --ip 127.0.0.1 --path /Users/Oscar/dv-in-rust-main/load_generator`
+
 ```
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=1077)
