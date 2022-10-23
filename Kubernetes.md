@@ -91,5 +91,77 @@ Four processes:
 Kubernetes cluster is usually made up of multiple masters, each master node runs its master process, Api server with load balance and etcd distributes storage across all master nodes.
 
 
+# Minikube and Kubectl
+
+## Minikube 
+-> 1 Node k8s cluster (Master processes & worker processes run on one machine)  
+-> create a virtual box on your laptop, and Node runs inside the virtual box   
+
+## kubectl
+-> command line tool for k8s cluster  
+-> interact with the master process API server   
+-> work for not only minikube cluster, but also the cloud cluster / any k8s cluster  
+
+Kubectl for configuring the minikube cluster  
+minikubectl for start up/deleting the cluster
+
+```
+kubectl get nodes
+kubectl get pod
+kubectl get services
+```
+
+```
+kubectl create deployment nginx-depl --image=nginx # -> blueprint for creating pods, most basic configuration for deployment (name + image)
+kubectl get replicaset # -> managing replicas of a pod
+```
+
+Layers of abstraction:  
+Deployment manages replicaset manages all replicas of the pod, pod is the abstraction of the container
+
+```
+kubectl edit deployment nginx-depl # -> edit deployment configuration file for image name, terminating the old image, creating a new one (automatically update)
+```
+
+Debug pod:
+```
+kubectl logs [pod_name]
+kubectl describe pod [pod_name] / kubectl describe service [service_name]
+kubectl exec -it [pod_name] -- bin/bash # -it for interactive terminal, container terminal
+```
+
+Delete deployment:
+```
+kubectl delete deployment [deployment_name]
+```
+Use config file for CRUD:
+```
+kubectl apply -f [filename] # take the configuration file as input and create/update pod
+kubectl delete -f [filename] # delete the pod with configuration file
+```
+
+## Yaml configuration file in k8s
+3 parts:
+1. metadata - (name, labels ...)
+2. specification 
+3. status -> automatic generated, k8s update status automatically, get data from etcd (etcd holds the current state of any K8s component)
+'''
+kubectl get deployment nginx-deployment -o yaml > nginx-deployment-result.yaml
+'''
+
+
+Blueprint for pods:   
+-> The template has its own metadata and spec section -> applies to Pod 
+
+Labels & selectors:  
+-> used for connecting components (key-value pair)  
+-> Deployment matches all labels using selector <-> Pods' labels  
+-> Services's selector app name <-> deployment labels  
+-> Services' port for communication -> target port to the pod needs to match  
+<img width="987" alt="截屏2022-10-23 下午2 24 29" src="https://user-images.githubusercontent.com/64731429/197409170-2e57e3a2-aaf2-4cc1-9ed1-c186275d4e48.png">
+
+
+
+
 
 
