@@ -61,3 +61,9 @@ pub enum Message {
     ReplyStop,
 }
 ```
+
+It use the shared state:
+`pub struct State {
+    vn_record: HashMap<String, TableVNRecord>,
+    is_vn_record_blocked: bool,
+}` 
