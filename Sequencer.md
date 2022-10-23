@@ -94,3 +94,14 @@ let delimited_write = FramedWrite::new(tcp_write, LengthDelimitedCodec::new());
 let serded_read = SymmetricallyFramed::new(delimited_read, SymmetricalJson::<Message>::default());
 let serded_write = SymmetricallyFramed::new(delimited_write, SymmetricalJson::<Message>::default());
 ```
+
+It then matching msg with message type and process req, example:
+```
+ Message::RequestTxVN(client_meta, sqlbegintx) => {
+                        Span::current().record("client", &&client_meta.to_string()[..]);
+                        info!("<- {:?}", sqlbegintx);
+                        let txvn = state_cloned.lock().await.assign_vn(sqlbegintx);
+                        trace!("-> {:?}", txvn);
+                        Ok(Message::ReplyTxVN(txvn))
+                    }
+```
