@@ -25,20 +25,22 @@ Database URL is usually in the built application. -> if changed, the updating pr
 
 ConfigMap -> external configuration of your application -> only needs to change the ConfigMap
 
-However, putting URL is fine, but a username and password in plain text format need to be avoided. -> Kubernetes Secret will help
+However, putting a URL is fine, but a username and password in plain text format need to be avoided. -> Kubernetes Secret will help
 
 Secret -> to store secret data (credentials) in base 64 encoded format
 ```
 ➜  ~ echo -n 'username' | base64
 dXNlcm5hbWU=
 ```
+<img width="297" alt="截屏2022-10-23 下午2 59 50" src="https://user-images.githubusercontent.com/64731429/197410580-eb17f7b2-bfef-41dd-bb84-0b737ab5b257.png">
+
 
 ## Volume:
 Data storage (in database pod) -> if pod get restored, data is gone -> bad -> Kubernetes Volumes will help
 
 Volumes -> attach physical storage on a hard dived to your pod -> the storage can be on the same local machine or remote storage (maybe outside Kubernetes cluster)
 
-Kubernetes does not manage data persistence -> needs to backing up, replicate, managing by the user
+Kubernetes does not manage data persistence -> needs to back up, replicate, managing by the user
 
 If one application pod died, the user browser has downtime that it cannot access the application -> Kubernetes replication on multiple servers helps -> the replicated application pod has the same service (permanent IP address) as the original one
 
@@ -163,6 +165,65 @@ Labels & selectors:
 -> Services's selector app name <-> deployment labels  
 -> Services' port for communication -> target port to the pod needs to match  
 <img width="987" alt="截屏2022-10-23 下午2 24 29" src="https://user-images.githubusercontent.com/64731429/197409170-2e57e3a2-aaf2-4cc1-9ed1-c186275d4e48.png">
+
+## Kubernetes Namespaces:  
+-> virtual cluster inside a cluster  
+
+
+Why need Namespaces:    
+-> default namespace will be filed with different components, difficult to have an overview of what is inside, group resources based on namespaces      
+-> to avoid conflict -> one team deploys one application, another team deploys another application that has different resources, but the same name and the first deployment will be overridden   
+-> resource sharing (staging and development) -> reuse some components in both environments -> blue/green deployment (versions of application is different)   
+-> limit resources and access to namespaces when working with multiple teams -> give access to only their own namespaces, no access to the other team's -> less interfering   
+
+
+** Each namespace needs to have its own secret and configmap    
+** service can be used as db_url: name.namespace (ie. mysql-service.database)  
+** something like volume & node cannot make them isolated to namespaces  
+```
+kubectl api-resources --namespaced=false 
+kubectl api-resources --namespaced=true 
+```
+
+
+
+```
+kubectl get namespace 
+default           Active   3h35m
+kube-node-lease   Active   3h35m
+kube-public       Active   3h35m
+kube-system       Active   3h35m
+```
+
+Kube-system -> system processes, master and Kubectl processes  
+Kube-public -> publicly accessible data, configmap (with cluster information)   
+Kube-node-lease -> heartbeats of nodes, determine the availability of the node  
+default -> resources you create are located here. 
+
+```
+kubectl create namespace [name]
+# or through the configuration file
+```
+
+Create a component in a Namespace:
+-> if no namespace is defined in configmap, it creates a default Namespace.
+
+```
+kubectl get configmap
+kubectl get configmap -n default
+
+kubectl apply -f [config.yaml] --namespace=[namespace_name]
+
+## or add in metadata add namespace attribute: namespace: [namespace_name]
+kubectl get configmap -n [namespace_name]
+```
+
+change the active namespace with kubens:
+-> `kubens` active namespace will be highlighted  
+-> `kubens [namespace_name]` change active namespace  
+
+
+
 
 
 
