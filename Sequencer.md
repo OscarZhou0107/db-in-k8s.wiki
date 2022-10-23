@@ -76,3 +76,21 @@ Sequencer will spawn the `start_tcplistener()` as future, `start_tcplistener()` 
 /// 2. `connection_handler` is a `FnMut` closure takes in `TcpStream` and returns `Future<Output=()>`
 /// 3. `max_connection` can be specified to limit the max number of connections allowed. Server will shutdown immediately once `max_connection` connections are all dropped.
 ```
+`connection_handler` includes following codes
+```
+let stop_tx_cloned = stop_tx.clone();
+let state_cloned = state.clone();
+process_connection(tcp_stream, state_cloned, stop_tx_cloned)
+```
+`process_connection(tcp_stream, state_cloned, stop_tx_cloned)` will process the `tcp_stream` for a single connection, Will process all messages sent via this `tcp_stream` on this tcp connection. Once this tcp connection is closed, this function will return
+
+Question: what is doing there?
+```
+    // Delimit frames from bytes using a length header
+    let delimited_read = FramedRead::new(tcp_read, LengthDelimitedCodec::new());
+    let delimited_write = FramedWrite::new(tcp_write, LengthDelimitedCodec::new());
+
+    // Deserialize/Serialize frames using JSON codec
+    let serded_read = SymmetricallyFramed::new(delimited_read, SymmetricalJson::<Message>::default());
+    let serded_write = SymmetricallyFramed::new(delimited_write, SymmetricalJson::<Message>::default());
+```
