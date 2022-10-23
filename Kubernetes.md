@@ -28,6 +28,10 @@ ConfigMap -> external configuration of your application -> only needs to change 
 However, putting URL is fine, but a username and password in plain text format need to be avoided. -> Kubernetes Secret will help
 
 Secret -> to store secret data (credentials) in base 64 encoded format
+```
+➜  ~ echo -n 'username' | base64
+dXNlcm5hbWU=
+```
 
 ## Volume:
 Data storage (in database pod) -> if pod get restored, data is gone -> bad -> Kubernetes Volumes will help
