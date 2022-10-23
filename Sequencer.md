@@ -67,3 +67,12 @@ It use the shared state:
     vn_record: HashMap<String, TableVNRecord>,
     is_vn_record_blocked: bool,
 }` 
+
+Sequencer will spawn the start_tcplistener() as future, start_tcplistener() is a helper function to bind to a `TcpListener` and forward all incomming `TcpStream` to `connection_handler`.
+
+```
+/// Note:
+/// 1. `addr` is the tcp port to bind to
+/// 2. `connection_handler` is a `FnMut` closure takes in `TcpStream` and returns `Future<Output=()>`
+/// 3. `max_connection` can be specified to limit the max number of connections allowed. Server will shutdown immediately once `max_connection` connections are all dropped.
+```
