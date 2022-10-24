@@ -50,4 +50,34 @@ pub struct PendingQueue {
     pub highest_contained_version: HashMap<String, u64>, 
     pub notify: Arc<Notify>,
 }
+pub struct QueueMessage {
+    pub identifier: RequestMeta,
+    pub operation_type: Task,
+    pub msql: Msql,
+    pub versions: TxVN,
+}
+pub struct RequestMeta {
+    pub client_addr: SocketAddr,
+    pub cur_txid: usize,
+    pub request_id: usize,
+}
+
+pub enum Task {
+    READ,
+    SINGLEREAD,
+    WRITE,
+    ABORT,
+    COMMIT,
+}
+pub enum Msql {
+    BeginTx(MsqlBeginTx),
+    Query(MsqlQuery),
+    EndTx(MsqlEndTx),
+}
+pub struct TxVN {
+    tx: Option<String>,
+    /// A single vec storing all W and R `TxTableVN` for now
+    txtablevns: Vec<TxTableVN>,
+    uuid: Uuid,
+}
 ```
