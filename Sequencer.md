@@ -124,3 +124,11 @@ pub struct TxVN {
     uuid: Uuid,
 }
 ```
+```
+/// Version number of a table of the transaction
+pub struct TxTableVN {
+    pub table: String,
+    pub vn: VN,
+    pub op: RWOperation,
+}
+```
