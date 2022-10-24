@@ -104,3 +104,11 @@ design pattern, which is actively listening to the receiving channel of the sock
 with the scheduler. All the incoming requests from the scheduler firstly reach the receiver
 module. Once the receiver receives a SQL query from the scheduler, it produces a task and
 pushes it to the FIFO task queue directly, and notify the dispatcher about the new task.
+
+receiver have two halfs: receiver and responder
+```
+let (tcp_read, tcp_write) = tcp_stream.into_split();
+let receiver = Receiver::new(pending_queue.clone(), tcp_read);
+let responder = Responder::new(responder_receiver, version, tcp_write);
+```
+receiver will receive Sql request and call `pending_queue.lock().await.emplace(meta, request, versions);`
