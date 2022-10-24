@@ -132,3 +132,8 @@ pub struct TxTableVN {
     pub op: RWOperation,
 }
 ```
+assign_vn code flow:
+- return `TxVN` for the whole transaction
+- `TxVN` includes multiple `TxTableVN` for each table op
+- `TxTableVN` get VN from hashtable from shared `State`, key is `tableop.table().to_string()`
+-  then got TableVNRecord for this table and call `assign` to assign the `next_to_read` or `next_to_write`
