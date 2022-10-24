@@ -114,3 +114,11 @@ struct TableVNRecord {
     next_for_write: VN,
 }
 ```
+```
+pub struct TxVN {
+    tx: Option<String>,
+    /// A single vec storing all W and R `TxTableVN` for now
+    txtablevns: Vec<TxTableVN>,
+    uuid: Uuid,
+}
+```
