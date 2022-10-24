@@ -43,7 +43,12 @@ pub struct DbVersion {
 }
 pub struct DbVN(HashMap<String, VN>);
 ```
-pending queue
+### Pending Queue
+queries that are not yet version ready are pushed to a queue. Queries
+from all transactions are stored in this queue and there could be multiple queries from the
+same transaction lined up in the queue at the same time. All the queries in the queue are in the
+order of arrival at the database proxy. Therefore an early query is always in front of the later
+queries within the same transaction
 ```
 pub struct PendingQueue {
     pub queue: Vec<QueueMessage>,
@@ -80,4 +85,22 @@ pub struct TxVN {
     txtablevns: Vec<TxTableVN>,
     uuid: Uuid,
 }
+pub struct MsqlQuery {
+    query: String,
+    tableops: TableOps,
+    ertables: EarlyReleaseTables,
+}
+pub enum AccessPattern {
+    WriteOnly,
+    ReadOnly,
+    Mixed,
+}
 ```
+Pending queue contains the QueueMessage vector and a hashmap contained the highest version number for each table, this number will check if any query in the pending queue can proceed.
+
+### Receiver
+The receiver is a separate functional module that runs on an async thread, known as the actor
+design pattern, which is actively listening to the receiving channel of the socket established
+with the scheduler. All the incoming requests from the scheduler firstly reach the receiver
+module. Once the receiver receives a SQL query from the scheduler, it produces a task and
+pushes it to the FIFO task queue directly, and notify the dispatcher about the new task.
