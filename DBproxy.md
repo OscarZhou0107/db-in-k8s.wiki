@@ -110,5 +110,16 @@ receiver have two halfs: receiver and responder
 let (tcp_read, tcp_write) = tcp_stream.into_split();
 let receiver = Receiver::new(pending_queue.clone(), tcp_read);
 let responder = Responder::new(responder_receiver, version, tcp_write);
+
+pub struct Receiver {
+    pending_queue: Arc<Mutex<PendingQueue>>,
+    tcp_read: OwnedReadHalf,
+}
+
+pub struct Responder {
+    receiver: mpsc::Receiver<QueryResult>,
+    version: Arc<Mutex<DbVersion>>,
+    tcp_write: OwnedWriteHalf,
+}
 ```
 receiver will receive Sql request and call `pending_queue.lock().await.emplace(meta, request, versions);`
