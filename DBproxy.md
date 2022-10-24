@@ -21,3 +21,17 @@
     - Responder: send response back to Scheduler, also performs version release
 
 ###  Main.rs
+calls to following sub_main function
+```
+// Map that holds all ongoing transactions
+let transactions = Arc::new(Mutex::new(HashMap::new()));
+
+// Global version
+let version = Arc::new(Mutex::new(DbVersion::new(Default::default())));
+
+// PendingQueue
+let pending_queue = Arc::new(Mutex::new(PendingQueue::new()));
+
+// Responder sender and receiver
+let (responder_sender, responder_receiver) = mpsc::channel(100);
+```
