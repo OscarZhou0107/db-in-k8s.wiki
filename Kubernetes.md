@@ -268,8 +268,138 @@ kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | gre
 
 
 
+# Helm
+-> package manager for Kubernetes, it packages YAML files and distribute them in public and private repositories  
+-> same applications across different environments
+
+### Helm charts:   
+-> bundle of YAML files   
+-> create own helm charts with Helm in Helm repository   
+-> database apps (mongodb, elasticserach, MySQL), monitoring apps have charts available
+-> helm search <keyword> or HelmHub   
+
+### Templating Engine:  
+-> application has multiple microservices, deployment and services are pretty much the same, application name and version tags are different -> multiple deployment service file has own application name and version define   
+-> helm define common blueprint, dynamic values are replaced by placeholder to form a template YAML file  
+-> define values.yaml, to define all dynamic values with --set flag  
+
+## Helm Chart Structure:
+```
+Diretory structure:
+mychart/
+  Chart.yaml # meta info about chart
+  values.yaml # values for the template files, default values
+  charts/ # chart dependencies
+  templates/ 
+....
+
+helm install <chartname>
+helm install --values=my-values.yaml <chartname>
+helm install --set version=2.0.0
+```
+<img width="1012" alt="截屏2022-10-23 下午10 54 00" src="https://user-images.githubusercontent.com/64731429/197439504-3985ac95-2877-41c1-bd56-7ec3133cfc33.png">
 
 
+# Kubernetes Volumes
+1. Persistent Volume 
+2. Persistent Volume Claim
+3. Storage Class
+
+Since k8s does not provide data persistence, if restart the pod, all data will be gone (ex. my application request -> db pod updated). So storage cannot depend on the pod lifecycle, new pod pick up data from storage. -> if cluster crashes, storage needs to be survived
+
+## persistent volumes  
+-> ram/cpu that is used to store data  
+-> create via yaml file, kind: PersistentVolume, storage amount, accessmode rw  
+-> it needs actual physical storage (cloud-storage, local disk) as external plugin for your cluster  
+-> not namespaced, accessible to all cluster  
+-> local vs. remote volume types (local volumes are tied to 1 specific node and cannot survive with cluster crash, so better use remote storage all the time)  
 
 
+## persistent Volume Claim
+-> pods requests the volume through the PV claim  
+-> claim tries to find a volume in cluster  
+-> volume as the actual storage  
+-> claims must be in the same namespace  
+-> volumes can be mounted to pods, to containers, to applications  
+
+configmap and secret -> local volumes not cereated via pv or pvc, managed my k8s itself
+
+## storage class
+-> pre: admins configure storage for cluster, create PV, user claim PV using PVC  
+-> creates provision persistent volumes dynamically  
+-> requested/claimed by PVC
+
+
+# StatefulSet
+-> for stateful applications (ie. databases, applications that stores data)
+-> replicating stateful appliations is more difficult
+
+## deployment vs statefulset
+For deployment,
+- identical and interchangeable  
+- created in random order with random hashes
+- one Service that load balances to any pod
+- random scale up or down
+
+For statufulset,
+- cannot be created/deleted at same time, cannot randomly addressed
+- each pod has its own replica identity
+- new pod copies from the previous pod
+
+Scaling database applications:
+- the writing db is the master process
+- not using the same physical storage of the data, those are replicas
+- data consistency
+- data will lost when all pods die!!!!! -> use persistent volume
+- pod state (for reattachment pv, id, databaseA)
+
+Pod identify:  
+-> fixed ordered name - $(statefulset name)-$(ordinal)  
+-> next pod is only created when previous is up and running  
+-> deletion in reverse order
+
+2 Pod endpoints:
+1. loadbalancer service (same as deployment) 
+2. individual service name (${pod_name}.${governing service domain}  
+-> IP address change, but name and endpoint stays same when restart   
+-> sticky identity, retrain state/role  
+
+
+# Services
+Service type - ClusterIP / NodePort / LoadBalancer / Headless
+
+
+-> each pod has its own IP address, but when pods destroyed, ip updated  
+-> service creates a stable IP address 
+-> loadbalancing
+
+### ClusterIP Service
+- default type
+- each node gets a range of ip address, cluster internal
+- service access through ip address or a port, within cluster
+- which pods to forward the request? -> defined by selectors - labels pair
+- If pods has multiple port? -> defines in targetPort attribute
+- service endpoint -> same name as Service -> keep track of which pods are the members/endpoint of the service
+- service port is arbitrary, but target port has to match
+- multi-port service -> needs to name the ports
+<img width="1060" alt="截屏2022-10-24 上午12 37 26" src="https://user-images.githubusercontent.com/64731429/197449460-546b3104-0e9e-4f14-a090-19eb80a187f5.png">
+
+
+### Headless Service
+- client wants to communicate with 1 specific pod directly or pods want to talk directly with specific pods 
+- not randomly selected, use case: stateful applications
+- DNS lookup option -> returns single IP address (clusterIP), if cluster IP to None, it rill return Pod IP address instead
+
+
+### NodePort Service
+- clusterIP only accessible within cluster
+- Nodeport makes external traffic has access to fixed port on each worker node -> not very secure
+- nodePort attribute -> range 30000 to 32767
+<img width="921" alt="截屏2022-10-24 上午12 46 01" src="https://user-images.githubusercontent.com/64731429/197450156-210b2006-a76f-4cda-a518-4b4dcce51519.png">
+
+
+### Loadbalancer Services
+- resolves the Nodeport, access worker pod by external client unsafe problem
+- becomes accessible externally through cloud providers loadbalancer
+- Nodeport & cluster Ip automatic created when loadbalancer is used
 
