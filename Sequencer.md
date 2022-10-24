@@ -109,12 +109,14 @@ It then matching msg with message type and process req, example:
 core.rs
 core data struct
 ```
+/// Version number info for a single table
 struct TableVNRecord {
     next_for_read: VN,
     next_for_write: VN,
 }
 ```
 ```
+/// Version numbers of tables declared by a transaction
 pub struct TxVN {
     tx: Option<String>,
     /// A single vec storing all W and R `TxTableVN` for now
