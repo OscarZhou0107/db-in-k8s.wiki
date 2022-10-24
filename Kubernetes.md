@@ -166,7 +166,7 @@ Labels & selectors:
 -> Services' port for communication -> target port to the pod needs to match  
 <img width="987" alt="截屏2022-10-23 下午2 24 29" src="https://user-images.githubusercontent.com/64731429/197409170-2e57e3a2-aaf2-4cc1-9ed1-c186275d4e48.png">
 
-## Kubernetes Namespaces:  
+# Kubernetes Namespaces:  
 -> virtual cluster inside a cluster  
 
 
@@ -218,9 +218,52 @@ kubectl apply -f [config.yaml] --namespace=[namespace_name]
 kubectl get configmap -n [namespace_name]
 ```
 
-change the active namespace with kubens:
--> `kubens` active namespace will be highlighted  
--> `kubens [namespace_name]` change active namespace  
+change the active namespace with kubens:   
+-> `kubens` active namespace will be highlighted    
+-> `kubens [namespace_name]` change active namespace    
+
+
+
+
+# Kubernetes Ingress
+
+External Service vs. Ingress -> external service is ok for test cases, but not for the final product, better to have a domain name and secured connection using https. 
+
+External service example:  
+<img width="420" alt="截屏2022-10-23 下午5 55 48" src="https://user-images.githubusercontent.com/64731429/197420076-6d917c13-7b90-475a-9661-ca4de291b66f.png">
+
+Ingress example:  
+<img width="510" alt="截屏2022-10-23 下午5 55 56" src="https://user-images.githubusercontent.com/64731429/197420079-1b4cb6e5-878a-4456-b696-3b33ced2eaf1.png">
+
+it contains routing rules:  
+-> for that [host] needs to map in order to forward request to an internal service [serviceName], internal service port  
+-> paths is the url path and can be define here  
+
+Host:  
+-> hast to be valid domain address  
+-> map domain name to Node's IP address, which is the entrypoint  
+
+
+## Ingress Controller:  
+-> another pods run on the node, evaluates and process ingress rule, manage the redirections, entry point of external request   
+-> third-party implementations (ie. K8s Nginx Ingress Controller)  
+-> needs to configure some kinds of entry point (proxy server) if not using given cloud load balancer  
+```
+minikube addons enable ingress # automatically starts the K8s Nginx implementation of Ingress controller
+```
+<img width="537" alt="截屏2022-10-23 下午6 17 56" src="https://user-images.githubusercontent.com/64731429/197420807-3fb96c53-19c1-42cf-b3d5-547c030aaf20.png">
+
+
+
+## example - Kubernetes-dashboard
+1. initialize kubernetes-dashboard
+```
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.4.0/aio/deploy/recommended.yaml
+kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep eks-admin | awk '{print $1}')
+```
+2. apply config file & map the IP address with the domain name
+<img width="543" alt="截屏2022-10-23 下午6 35 11" src="https://user-images.githubusercontent.com/64731429/197421519-9a635cca-8bef-4a6a-b31b-b3d5d7a0fc1c.png">
+<img width="541" alt="截屏2022-10-23 下午6 35 20" src="https://user-images.githubusercontent.com/64731429/197421522-15886982-245c-4b4c-a339-fec15f8b887e.png">
 
 
 
