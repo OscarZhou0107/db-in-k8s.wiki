@@ -43,3 +43,11 @@ pub struct DbVersion {
 }
 pub struct DbVN(HashMap<String, VN>);
 ```
+pending queue
+```
+pub struct PendingQueue {
+    pub queue: Vec<QueueMessage>,
+    pub highest_contained_version: HashMap<String, u64>, 
+    pub notify: Arc<Notify>,
+}
+```
