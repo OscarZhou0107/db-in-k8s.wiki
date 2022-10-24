@@ -58,7 +58,7 @@ pub struct QueueMessage {
 }
 pub struct RequestMeta {
     pub client_addr: SocketAddr,
-    pub cur_txid: usize,
+    pub cur_txid: usize, //+1 if txn finish
     pub request_id: usize,
 }
 
