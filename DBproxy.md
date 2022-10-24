@@ -35,3 +35,11 @@ let pending_queue = Arc::new(Mutex::new(PendingQueue::new()));
 // Responder sender and receiver
 let (responder_sender, responder_receiver) = mpsc::channel(100);
 ```
+core struct
+```
+pub struct DbVersion {
+    pub db_version: DbVN,
+    notify: Arc<Notify>,
+}
+pub struct DbVN(HashMap<String, VN>);
+```
