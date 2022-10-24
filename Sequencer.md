@@ -105,3 +105,12 @@ It then matching msg with message type and process req, example:
                         Ok(Message::ReplyTxVN(txvn))
                     }
 ```
+
+core.rs
+core data struct
+```
+struct TableVNRecord {
+    next_for_read: VN,
+    next_for_write: VN,
+}
+```
