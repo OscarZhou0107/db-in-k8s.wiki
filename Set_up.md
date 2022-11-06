@@ -57,13 +57,9 @@ use client.py under /load_generator/client.py
 
 it will generate output under /perf, unzip the files and check the perf stat
 
-# Nov 6, 2022 - K8s: Instructions on running TPC-W
-1. Run the wrapper script to setup the docker containers
+# Nov 6, 2022 - K8s: Instructions on running TPC-W on Docker containers
+Up to now, we have containerized each server into a different Docker container. All containers can be deployed separately and connected by the defined Docker bridge in a distributed manner. Below is the wrapper script that builds all images, starts all containers, and runs the TPC-W benchmarking **all at once**. 
 ```
 ./docker_start.sh
 ```
-2. On different terminals, run the following:
-```
-docker run -d -it --rm --name systems --net db-in-k8s systems
-docker run -d -it --rm --net db-in-k8s load_generator
-```
+If you do not want to rebuild the images, please comment out the "docker build" commands in the script. The rest of the processes are quick.
