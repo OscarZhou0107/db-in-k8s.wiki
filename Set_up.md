@@ -57,25 +57,13 @@ use client.py under /load_generator/client.py
 
 it will generate output under /perf, unzip the files and check the perf stat
 
-# Oct 24, 2022 - K8s: Instructions on running TPC-W
-## Load Generator Side
-Until now, we have deployed the load_generator onto a docker container. The following instructions mean to run TPC-W benchmarking from the load_generator container to the rest of the systems on localhost:
+# Nov 6, 2022 - K8s: Instructions on running TPC-W
+1. Run the wrapper script to setup the docker containers
 ```
-# on each terminal, set up the servers on the localhost
-- cargo run -- --sequencer
-- cargo run 0 --dbproxy
-- cargo run 1 --dbproxy
-- cargo run -- --scheduler
-
-# Setup the load generator
-cd load_generator
-# This will build the docker image from the Dockerfile in the directory
-docker build -t load_generator ./
-# Run the image. Note that "--add-host=host.docker.internal:host-gateway" means to 
-# direct the existence of "host.docker.internal" to the local host
-docker run --add-host=host.docker.internal:host-gateway load_generator
+./docker_start.sh
 ```
-
-## Server side
-Successfully set up the environment on the ubuntu_1804 container and compiled the project.
-Should be ready to start the TPCW testing shortly
+2. On different terminals, run the following:
+```
+docker run -d -it --rm --name systems --net db-in-k8s systems
+docker run -d -it --rm --net db-in-k8s load_generator
+```
