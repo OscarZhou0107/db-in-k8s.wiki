@@ -63,3 +63,17 @@ Up to now, we have containerized each server into a different Docker container. 
 ./docker_start.sh
 ```
 If you do not want to rebuild the images, please comment out the "docker build" commands in the script. The rest of the processes are quick.
+
+## Useful Commands
+Use this command to see the exposed port numbers
+```
+# Use this one on either localhost or dockers to see the associated ports for each container/server inside the container
+sudo lsof -i -P -n | grep o2
+```
+Below are two commands that can test the reachability between two isolated containers
+```
+# This command can start a TCP connection listener
+nc -l <port>
+# This command can test if the port at IP address is ready to connect
+nc -v -n <IP> <port>
+```
