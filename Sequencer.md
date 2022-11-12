@@ -8,6 +8,9 @@
     - Receive a single request, process the request, and send one response back
   - Keep a central state for versions assigned for each table
   - Lifetime is till all incoming connections are closed if the max connection is set
+  - oneshot channel for stop
+  - mutex lock on shared data structure, based on testing, the lock is not in contention
+
 ### mod.rs
 ```
 mod core;
