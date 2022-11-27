@@ -60,12 +60,19 @@ python client.py --port 2077 --mix 2 --debug 1 --c_id 0 --ip 127.0.0.1 --mock_db
 
 it will generate output under /perf, unzip the files and check the perf stat
 
-# Nov 6, 2022 - K8s: Instructions on running TPC-W on Docker containers
-Up to now, we have containerized each server into a different Docker container. All containers can be deployed separately and connected by the defined Docker bridge in a distributed manner. Below is the wrapper script that builds all images, starts all containers, and runs the TPC-W benchmarking **all at once**. 
+# Nov 27, 2022 - K8s: Instructions on running TPC-W on K8s Cluster and monitoring with dashboard
+Up to now, we have containerized each server into a different Docker container. All containers can be deployed separately in a distributed manner on a Kubernetes Cluster. 
 ```
-./docker_start.sh
+# To build the Docker Image
+docker build ./ -t systems
+docker build ./load_generator -t load_generator -f load_generator/Dockerfile
 ```
-If you do not want to rebuild the images, please comment out the "docker build" commands in the script. The rest of the processes are quick.
+```
+# Wrapper script1: Start the Metrics Service, Dashboard UI, and create user credentials
+./dashboard_start.sh
+# Wrapper script2: Deploy containers to k8s and start the TPC-W workload
+./k8s_start.sh
+```
 
 ## Useful Commands
 Use this command to see the exposed port numbers
