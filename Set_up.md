@@ -64,8 +64,8 @@ it will generate output under /perf, unzip the files and check the perf stat
 Up to now, we have containerized each server into a different Docker container. All containers can be deployed separately in a distributed manner on a Kubernetes Cluster. 
 ```
 # To build the Docker Image
-docker build ./ -t systems
-docker build ./load_generator -t load_generator -f load_generator/Dockerfile
+% docker build ./ -t systems
+% docker build ./load_generator -t load_generator -f load_generator/Dockerfile
 ```
 ```
 # Wrapper script1: Start the Metrics Service, Dashboard UI, and create user credentials
