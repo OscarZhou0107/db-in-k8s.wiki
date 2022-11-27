@@ -69,9 +69,13 @@ docker build ./load_generator -t load_generator -f load_generator/Dockerfile
 ```
 ```
 # Wrapper script1: Start the Metrics Service, Dashboard UI, and create user credentials
-./dashboard_start.sh
+% ./dashboard_start.sh
 # Wrapper script2: Deploy containers to k8s and start the TPC-W workload
-./k8s_start.sh
+% ./k8s_start.sh
+```
+Please follow the terminal output to access the Dashboard website. Note that the performance metrics need a period of time to display. If you do not want to wait, you can also issue the following commands on terminal:
+```
+% kubectl top pods
 ```
 
 ## Useful Commands
