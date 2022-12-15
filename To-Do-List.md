@@ -7,7 +7,7 @@ https://kubernetes.io/docs/concepts/storage/persistent-volumes/
 https://kubernetes.io/docs/concepts/services-networking/service/#headless-services \
 https://redhat-scholars.github.io/kubernetes-tutorial/kubernetes-tutorial/statefulset.html#_stable_network_identities 
 ## Rust Part
-1. Need to assume each server can only communicate with each other with TCP messages. Since each server is in an **isolated** pod, they cannot share files or communicate without using TCP. 
+1. Need to assume each server can only communicate with each other with TCP messages. Since each server is in an **isolated** pod, they cannot share files or communicate without using the network. 
 > - If we are using the "pgdump" way, we need to make sure the new replica can get the dump file in some way.
 > - With that said, however, we may try to use persistent volume, which mounts pods storage to the local disk, but not sure if this will work.
 > - How can the admin know that the new replica is started and waiting for connection?
