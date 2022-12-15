@@ -1,4 +1,5 @@
 ## Kubernetes Part
+The problem is that we cannot use ReplicaSets, as it treats all pods with the same IP and Ports, so the workload will be sent to all pods together (or selectively if using LoadBalancer), and we cannot distinguish which is proxy0, proxy1, and so on. Also, the LoadBalancer can only create replicas based on CPU or Memory Usage (metrics available in the metrics-server), so we cannot create replicas based on the latency. One possible alternative is to deploy each proxy to a different service, and manually create new replicated services somehow (by admin? And admin needs to monitor the latency as well). Another possible solution is to use StatefulSets, but still in research and not sure if it works.
 1. Use **StatefulSets** to deploy each pod \
 https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/ 
 2. Mount each pod to **persistent storage**, this should benefit later-on synchronization (**not sure**) \
