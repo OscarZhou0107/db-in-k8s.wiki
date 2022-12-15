@@ -6,6 +6,8 @@ https://kubernetes.io/docs/concepts/storage/persistent-volumes/
 3. Different from ReplicaSets, in StatefulSets, each pod can have "unique network identifiers", but need to apply **Headless Service** first \
 https://kubernetes.io/docs/concepts/services-networking/service/#headless-services \
 https://redhat-scholars.github.io/kubernetes-tutorial/kubernetes-tutorial/statefulset.html#_stable_network_identities 
+4. Can use **ConfigMaps** to pass in env variables without recompiling the image \
+https://kubernetes.io/docs/concepts/configuration/configmap/
 ## Rust Part
 Need to assume each server can only communicate with each other with TCP messages. Since each server is in an **isolated** pod, they cannot share files or communicate without using the network. 
 1. If we are using the "pgdump" way, we need to make sure the new replica can get the dump file in some way.
