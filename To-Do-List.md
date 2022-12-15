@@ -9,6 +9,11 @@ https://kubernetes.io/docs/concepts/services-networking/service/#headless-servic
 https://redhat-scholars.github.io/kubernetes-tutorial/kubernetes-tutorial/statefulset.html#_stable_network_identities 
 4. Can use **ConfigMaps** to pass in env variables without recompiling the image \
 https://kubernetes.io/docs/concepts/configuration/configmap/
+
+> 这有本书我看豆瓣评分挺高的，但我还没看到底咋样。先放在这里圣诞节可以看看 \
+http://service.qbjavawa.top/time/analysisKubernete.html \
+https://time.geekbang.org/column/article/14252
+
 ## Rust Part
 Need to assume each server can only communicate with each other with TCP messages. Since each server is in an **isolated** pod, they cannot share files or communicate without using the network. 
 1. If we are using the "pgdump" way, we need to make sure the new replica can get the dump file in some way.
