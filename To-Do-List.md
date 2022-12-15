@@ -14,7 +14,7 @@ Need to assume each server can only communicate with each other with TCP message
 4. Do they allow such high latency in waiting for data synchronization? -> possibly see **xtrabackup** below
 ## Both Parts
 Need a way to copy data from existing pods, the "admin" method has huge latency, also not sure if it works if each server is isolated in a pod. On possible alternative: \
-https://docs.percona.com/percona-xtrabackup/2.4/ \
-My understanding is that the existing nodes slow down the transactions for the replicas to catch up, but if we choose this method:
+> https://docs.percona.com/percona-xtrabackup/2.4/ \
+> My understanding is that the existing nodes slow down the transactions for the replicas to catch up, but if we choose this method:
 1. Kubernetes part needs to make sure this works in a separate service and can manage the proxy pods
 2. Rust part needs to make sure it works without k8s first (but need to keep in mind that each server is isolated)
