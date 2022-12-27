@@ -37,9 +37,10 @@ Need a way to copy data from existing pods, the "admin" method has huge latency,
 - Headless: The service will not have an IP, so the traffic will not go to the service, and no load-balancing.
 - Each pod under the service is assigned a fixed domain name, can use DNS lookup to locate the corresponding IP.
 - The service can detect cpu/memory usage and auto-scale the replicas
-3. **Persistent Volumes** \
+3. **Persistent Volumes** 
 - Mount directories to local disk/cloud -> Share files between pods, keep data after crash recovery
 ![](https://miro.medium.com/max/1400/1*QrSDTMp-x8AZJYdQNdWacw.jpeg)
 4. **Percona XtraBackup**
 - A hot-sync tool for MySql DB. Two processes: one copies the transaction log for a snapshot, the other buffers new queries after the snapshot. The program exists after the sync is finished.
 - Can be deployed in another pod (has documentation on this: https://docs.percona.com/percona-xtrabackup/2.4/installation/docker.html)
+- Can share transaction logs using Persistent Volumes
