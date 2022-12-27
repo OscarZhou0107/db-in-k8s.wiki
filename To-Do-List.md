@@ -10,7 +10,7 @@ https://redhat-scholars.github.io/kubernetes-tutorial/kubernetes-tutorial/statef
 4. Can use **ConfigMaps** to pass in env variables without recompiling the image \
 https://kubernetes.io/docs/concepts/configuration/configmap/
 
-> 这有本书我看豆瓣评分挺高的，但我还没看到底咋样。先放在这里圣诞节可以看看 \
+> Some readings that I think are helpful: \
 http://service.qbjavawa.top/time/analysisKubernete.html \
 https://time.geekbang.org/column/article/14252
 
