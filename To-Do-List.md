@@ -37,7 +37,7 @@ Need a way to copy data from existing pods, the "admin" method has huge latency,
 - Headless: The service will not have an IP, so the traffic will not go to the service, and no load-balancing.
 - Each pod under the service is assigned a fixed domain name, can use DNS lookup to locate the corresponding IP.
 - The service can detect cpu/memory usage and auto-scale the replicas
-3. **Persistent Volumes** 
+3. **Volumes/Persistent Volumes** 
 - Mount directories to local disk/cloud -> Share files between pods, keep data after crash recovery
 ![](https://miro.medium.com/max/1400/1*QrSDTMp-x8AZJYdQNdWacw.jpeg)
 4. **Percona XtraBackup**
