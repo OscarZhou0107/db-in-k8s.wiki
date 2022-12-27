@@ -41,6 +41,6 @@ Need a way to copy data from existing pods, the "admin" method has huge latency,
 - Mount directories to local disk/cloud -> Share files between pods, keep data after crash recovery
 ![](https://miro.medium.com/max/1400/1*QrSDTMp-x8AZJYdQNdWacw.jpeg)
 4. **Percona XtraBackup**
-- A hot-sync tool for MySql DB. Two processes: one copies the transaction log for a snapshot, the other buffers new queries after the snapshot. The program exists after the sync is finished.
+- A hot-sync tool for MySql DB. Two processes: one copies the transaction log for a snapshot, the other buffers new queries after the snapshot. The program exits after the sync is finished.
 - Can be deployed in another pod (has documentation on this: https://docs.percona.com/percona-xtrabackup/2.4/installation/docker.html)
 - Can share transaction logs using Persistent Volumes
