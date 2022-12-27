@@ -21,8 +21,25 @@ Need to assume each server can only communicate with each other with TCP message
 3. How can the admin know that the new replica is started and waiting for connection?
 4. Do they allow such high latency in waiting for data synchronization? -> possibly see **xtrabackup** below
 ## Both Parts
-Need a way to copy data from existing pods, the "admin" method has huge latency, also not sure if it works if each server is isolated in a pod. On possible alternative: 
+Need a way to copy data from existing pods, the "admin" method has huge latency, also not sure if it works if each server is isolated in a pod. On possible alternatives: 
 > https://docs.percona.com/percona-xtrabackup/2.4/ \
 > My understanding is that the existing nodes slow down the transactions for the replicas to catch up, but if we choose this method:
 1. Kubernetes part needs to make sure this works in a separate service and can manage the proxy pods
 2. Rust part needs to make sure it works without k8s first (but need to keep in mind that each server is isolated)
+
+## Dec 27th Meeting
+1. **ReplicaSet** 
+- All replicas share the same IP and port
+- Although each pod under the service has an individual IP, it is not fixed and cannot be located from the outside.
+- Traffic must go through the service, and the service uses a load balancing policy to decide traffic forwarding.
+![](https://miro.medium.com/max/1400/1*amxEBSza0aIqpOiOAyJSkg.png)
+2. **StatefulSet + Headless Service**
+- Headless: The service will not have an IP, so the traffic will not go to the service, and no load-balancing.
+- Each pod under the service is assigned a fixed domain name, can use DNS lookup to locate the corresponding IP.
+- The service can detect cpu/memory usage and auto-scale the replicas
+3. **Persistent Volumes** \
+- Mount directories to local disk/cloud -> Share files between pods, keep data after crash recovery
+![](https://miro.medium.com/max/1400/1*QrSDTMp-x8AZJYdQNdWacw.jpeg)
+4. **Percona XtraBackup**
+- A hot-sync tool for MySql DB. Two processes: one copies the transaction log for a snapshot, the other buffers new queries after the snapshot. The program exists after the sync is finished.
+- Can be deployed in another pod (has documentation on this: https://docs.percona.com/percona-xtrabackup/2.4/installation/docker.html)
