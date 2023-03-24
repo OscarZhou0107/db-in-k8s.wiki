@@ -65,6 +65,13 @@ watch -n 1 -d kubectl describe hpa
 ```
 <img width="778" alt="Screen Shot 2023-03-24 at 2 26 31 AM" src="https://user-images.githubusercontent.com/64731429/227442361-d362cc65-cf5b-44dc-9db1-ad263cab905c.png">
 
+## Step nine: clean up
+```
+kubectl delete -f k8s/deployment
+```
+
+<img width="823" alt="Screen Shot 2023-03-24 at 2 33 43 AM" src="https://user-images.githubusercontent.com/64731429/227443647-fb7d4610-1e1e-4b81-a16d-4da237b6a3a5.png">
+
 
 ## 一些可以改的地方：
 
